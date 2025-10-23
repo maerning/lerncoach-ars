@@ -1,0 +1,29 @@
+import React, { useState } from "react";
+
+export default function App() {
+  const [mode, setMode] = useState("teacher");
+  const [students, setStudents] = useState([{id:"s1",firstName:"Anna",lastName:"Meier",klass:"Q2",assignedTasks:["t1"],results:[]}]);
+  const [tasks, setTasks] = useState([{id:"t1",title:"Übersetzung: Forum (Auszug)",short:"Ovid, Forum",latText:"Hic forum est ubi multi conveniunt...",maxPoints:20}]);
+  const [selectedStudentId, setSelectedStudentId] = useState("s1");
+  const [activeTask, setActiveTask] = useState("t1");
+
+  return (
+    <div style={{padding:20}}>
+      <h1>Lerncoach — Ars amatoria (Demo)</h1>
+      <p>Modus: {mode}</p>
+      <button onClick={()=>setMode(m=>m==="teacher"?"student":"teacher")}>Wechsel</button>
+      <div style={{display:"flex",gap:16,marginTop:12}}>
+        <div style={{width:280}}>
+          <h3>Schüler</h3>
+          {students.map(s=>(<div key={s.id} style={{padding:8,border:'1px solid #ddd',marginBottom:8}} onClick={()=>setSelectedStudentId(s.id)}>{s.lastName}, {s.firstName}</div>))}
+          <h3>Aufgaben</h3>
+          {tasks.map(t=>(<div key={t.id} style={{padding:8,border:'1px solid #ddd',marginBottom:8}} onClick={()=>setActiveTask(t.id)}>{t.title}</div>))}
+        </div>
+        <div style={{flex:1}}>
+          {mode==='teacher'?<div><h2>Lehrer-Ansicht</h2><p>Schüler: {students.find(s=>s.id===selectedStudentId).firstName}</p></div>:
+          <div><h2>Schüler-Ansicht</h2><pre>{tasks.find(t=>t.id===activeTask).latText}</pre></div>}
+        </div>
+      </div>
+    </div>
+  );
+}
